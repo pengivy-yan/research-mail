@@ -1,0 +1,36 @@
+{
+  "name": "research-mail",
+  "version": "0.0.12",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test": "node --test test/*.test.ts",
+    "mail": "node src/cli.ts",
+    "desktop:build": "node scripts/build-desktop.mjs",
+    "desktop": "npm run desktop:build && electron .",
+    "desktop:pack": "npm run desktop:build && electron-builder --win --x64"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "3.8.1",
+    "imapflow": "2.12.2",
+    "mailparser": "3.15.2",
+    "nodemailer": "10.6.4",
+    "socks": "2.8.11"
+  },
+  "devDependencies": {
+    "@types/mailparser": "^3.4.0",
+    "@types/node": "^24.0.0",
+    "@types/nodemailer": "^7.0.0",
+    "electron": "45.6.1",
+    "electron-builder": "26.18.0",
+    "esbuild": "0.28.2",
+    "typescript": "~5.9.3"
+  },
+  "main": "desktop-build/main.cjs",
+  "description": "Local Windows research email client",
+  "author": "Research Mail"
+}

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Research Mail</title><link rel="stylesheet" href="style.css"><script src="renderer.js" defer></script>
+</head><body>
+<aside class="rail">
+  <div class="brand"><span class="brandmark">✉</span><div>Research Mail<small>本地科研邮件</small></div></div>
+  <button class="primary compose" id="compose" type="button">＋ 写邮件</button>
+  <p class="section-label">邮箱文件夹</p>
+  <nav id="folders" aria-label="邮件文件夹"></nav>
+  <div class="rail-bottom">
+    <select id="account" class="account-select" aria-label="切换邮箱"><option value="">未添加邮箱</option></select>
+    <button class="rail-button" id="settings" type="button">⚙　账户设置</button>
+    <button class="rail-button" id="demo" type="button">◇　体验示例</button>
+  </div>
+</aside>
+<main class="workspace">
+  <div class="top"><div><p class="eyebrow">WORKSPACE</p><h1 id="folder-title">收件箱</h1></div>
+    <div class="actions"><span class="badge" id="status" role="status">正在启动</span><button class="outline" id="refresh" type="button">↻　刷新</button></div></div>
+  <div class="notice" id="notice" role="status" hidden></div>
+  <div class="columns">
+    <section class="list-panel" aria-label="邮件列表">
+      <div class="list-header"><input id="search" type="search" placeholder="筛选当前邮件…" aria-label="筛选当前邮件"><p id="list-meta"></p></div>
+      <div id="message-list"></div>
+    </section>
+    <section id="message" class="reader" aria-label="邮件内容"></section>
+  </div>
+</main>
+<dialog id="account-dialog">
+ <form id="account-form">
+  <div class="dialog-title"><div><p class="eyebrow">ACCOUNT</p><h2>添加邮箱</h2></div><button type="button" class="icon" id="close-account" aria-label="关闭">×</button></div>
+  <p class="muted">Gmail 请点「使用 Google 登录」。其他邮箱可输入邮箱地址和密码或授权码。</p>
+  <div class="oauth-row">
+    <button type="button" class="outline" id="oauth-google">使用 Google 登录</button>
+  </div>
+  <label>邮箱地址<input type="email" id="email" placeholder="name@example.com" maxlength="254" required autocomplete="off"></label>
+  <label id="password-label"><span id="password-title">密码</span><input type="password" id="secret" maxlength="254" required autocomplete="off"></label>
+
+  <details id="oauth-settings" hidden>
+    <summary>网页登录设置（仅应用注册时需要）</summary>
+    <p id="oauth-state" class="hint" role="status"></p>
+    <label>登录服务<select id="oauth-service"><option value="google">Google</option></select></label>
+    <label>应用 Client ID<input id="oauth-client" maxlength="180" autocomplete="off"></label>
+    <label id="oauth-pin-label">Google 桌面应用 Client secret<input id="oauth-pin" type="password" maxlength="512" autocomplete="off"></label>
+    <button type="button" class="outline" id="oauth-save">保存应用注册</button>
+  </details>
+
+  <details id="server-details"><summary>高级设置 · 手动配置服务器</summary>
+    <label>登录用户名（默认同邮箱地址）<input id="user" maxlength="254" autocomplete="off"></label>
+    <div class="server-grid">
+      <label>IMAP 服务器<input id="imap-host" placeholder="imap.example.com" maxlength="253"></label>
+      <label>端口<input id="imap-port" type="number" min="1" max="65535" value="993"></label>
+      <label>加密<select id="imap-mode"><option value="tls">SSL/TLS</option><option value="starttls">STARTTLS</option></select></label>
+      <label>SMTP 服务器<input id="smtp-host" placeholder="smtp.example.com" maxlength="253"></label>
+      <label>端口<input id="smtp-port" type="number" min="1" max="65535" value="465"></label>
+      <label>加密<select id="smtp-mode"><option value="tls">SSL/TLS</option><option value="starttls">STARTTLS</option></select></label>
+    </div>
+  </details>
+  <p class="hint" id="provider-hint">凭据通过 Windows 加密，仅用于连接配置的邮箱服务器。</p>
+
+  <p id="account-error" class="form-error" role="status"></p>
+  <div class="dialog-actions"><button type="button" class="quiet" id="forget" hidden>移除本地账户</button><button type="submit" class="primary" id="save-account">连接邮箱</button></div>
+ </form>
+</dialog>
+<dialog id="compose-dialog">
+ <form id="compose-form">
+  <div class="dialog-title"><div><p class="eyebrow">COMPOSE</p><h2>撰写邮件</h2></div><button type="button" class="icon" id="close-compose" aria-label="关闭">×</button></div>
+  <p class="hint" id="compose-hint"></p>
+  <label>收件人<input type="email" id="to" maxlength="254" required placeholder="name@example.com"></label>
+  <label>主题<input id="subject" maxlength="400" required></label>
+  <label>正文<textarea id="body" rows="8" maxlength="120000" required></textarea></label>
+  <p id="compose-error" class="form-error" role="status"></p>
+  <div class="dialog-actions"><button type="submit" class="primary" id="send">发送前确认</button></div>
+ </form>
+</dialog>
+<dialog id="translation-settings" aria-labelledby="translation-settings-title">
+  <form id="translation-form">
+    <div class="dialog-head"><div><p class="eyebrow">TRANSLATION</p><h2 id="translation-settings-title">翻译设置</h2></div>
+      <button id="translation-close" type="button" class="outline">关闭</button></div>
+    <p class="muted">本机翻译不上传。在线翻译会在每封邮件发送前显示服务商和域名，请你确认。</p>
+    <label>在线引擎<select id="translation-provider">
+      <option value="deepl">DeepL</option><option value="google">Google Cloud 翻译</option><option value="niutrans">小牛翻译</option>
+      <option value="openai">OpenAI 兼容 AI</option><option value="anthropic">Anthropic Claude</option>
+    </select></label>
+    <label id="translation-tier">DeepL 账号类型<select id="translation-tier-value"><option value="free">API Free</option><option value="pro">API Pro</option></select></label>
+    <label id="translation-endpoint-label" hidden>API 地址<input id="translation-endpoint" type="url" maxlength="450" autocomplete="off" placeholder="https://api.openai.com/v1"></label>
+    <label id="translation-model-label" hidden>模型名称<input id="translation-model" maxlength="160" autocomplete="off"></label>
+    <label>API 密钥<input id="translation-key" type="password" maxlength="1024" autocomplete="off" placeholder="仅保存在此电脑"></label>
+    <p role="status" id="translation-settings-status" class="hint"></p>
+    <div class="actions"><button id="translation-remove" type="button" class="outline">移除本机配置</button><button type="submit">保存翻译设置</button></div>
+  </form>
+</dialog>
+</body></html>
+

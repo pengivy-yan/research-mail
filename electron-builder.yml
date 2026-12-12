@@ -1,0 +1,33 @@
+appId: com.researchmail.desktop
+productName: Research Mail
+asar: true
+asarUnpack:
+  - '**/node_modules/onnxruntime-node/**'
+  - '**/node_modules/@img/**'
+directories:
+  output: release/v0.0.12
+files:
+  - desktop-build/**
+  - desktop/**
+  - package.json
+extraResources:
+  - from: translation-model
+    to: translation-model
+    filter:
+      - "**/*.json"
+      - "**/*.onnx"
+      - "**/*.md"
+      - "**/*.txt"
+win:
+  executableName: Research Mail
+  signAndEditExecutable: false
+  target:
+    - target: nsis
+      arch:
+        - x64
+nsis:
+  artifactName: Research-Mail-Setup-${version}.${ext}
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+

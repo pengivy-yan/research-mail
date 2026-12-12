@@ -1,0 +1,14 @@
+node_modules/
+.env*
+*.log
+*.sqlite*
+*.eml
+coverage/
+dist/
+account.json
+
+desktop-build/
+release/
+
+# 114 MB ONNX weights; restore with: node scripts/fetch-translation-model.mjs
+translation-model/
