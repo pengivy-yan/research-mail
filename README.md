@@ -2,9 +2,13 @@
 
 本地 Windows 桌面邮件客户端（Electron + TypeScript），当前版本 0.0.12，面向科研邮件阅读与英译中翻译。
 
+## 下载
+
+Windows 安装包在 [Releases](https://github.com/pengivy-yan/research-mail/releases/latest)：`Research-Mail-Setup-0.0.12.exe`。安装包未签名，Windows 可能提示「未知发布者」，选择「更多信息 → 仍要运行」即可；缺少代码签名证书，不是文件损坏。
+
 ## 从源码运行
 
-仓库只包含源码和文档，不含安装包与模型权重。
+仓库源码不含安装包与模型权重。
 
 1. 安装 Node.js 24 或更新版本。
 2. `npm.cmd ci` 安装依赖。
